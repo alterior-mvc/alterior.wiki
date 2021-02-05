@@ -114,11 +114,11 @@ Using `AngularPlatform.bridge()`, we can expose the (proxied) `@Service` classes
 ```typescript
 @NgModule({
     providers: [
-        AngularPlatform.configure(ExampleModule, {
+        AngularPlatform.configure(ExampleService, {
             baseUrl: 'https://production.backend.example.com'
         }),
         AngularPlatform.bridge(
-            ExampleModule
+            ExampleService
         )
     ]
 })
