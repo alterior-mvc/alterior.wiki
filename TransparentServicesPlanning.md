@@ -37,3 +37,16 @@ let result = await service.randomQuote();
 console.dir(result);
 // { "text": "All the world's a stage", "author": "William Shakespeare" }
 ``` 
+
+This is an example of a _Transparent Service_.
+
+# Wait, I can't bundle my backend's codebase into my frontend!
+
+The magic that makes this work relies on some `package.json` features exposed by Webpack. Previously there was the `browser` field, and now there is a far more flexible `exports` field which allows a package author to specify different implementations for any particular environment. 
+
+An NPM package which contains an Alterior transparent service will use `exports`/`browser` to override the implementation of a backend when it is utilized by Webpack or any other bundler which supports these fields. When this is done, Webpack will have no reason to bundle your backend code, because it is not actually referenced by your frontend. Instead, it will reference the code you intend when the service is used within a browser context.
+
+# Is it that simple? No
+
+## Typescript
+When you use an NPM package within Typescript (assuming `moduleResolution: "node"`), Typescript is unaware of the context you are intending to use the package. As such, it has no way to express different module declarations depending on context. So you can only have a single set of type declarations that tell Typescript about the shape of your module. Some types may be backend-only, and be totally "unexposed" to the client. How do we handle this fact in a transparent-services system?
