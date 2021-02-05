@@ -60,3 +60,9 @@ An NPM package which contains an Alterior transparent service will use `exports`
 
 ## Typescript
 When you use an NPM package within Typescript (assuming `moduleResolution: "node"`), Typescript is unaware of the context you are intending to use the package. As such, it has no way to express different module declarations depending on context. So you can only have a single set of type declarations that tell Typescript about the shape of your module. Some types may be backend-only, and be totally "unexposed" to the client. How do we handle this fact in a transparent-services system?
+
+### Story
+
+We should never emit (into the `browser` target) a concrete type unless it is exposed. Any concrete type that is unexposed but referenced within the frontend app will then result in a runtime failure.
+
+## 
