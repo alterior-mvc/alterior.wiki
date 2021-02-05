@@ -32,12 +32,22 @@ And then,
 ```typescript
 import { ExampleService } from '@example/backend';
 
-let service : ExampleService;
-let result = await service.randomQuote();
-console.dir(result);
-// { "text": "All the world's a stage", "author": "William Shakespeare" }
-``` 
+@Component()
+export RandomQuoteComponent {
+    constructor(
+        private exampleService : ExampleService
+    ) {
+    }
 
+    quote : { text : string, author : string };
+    ngOnInit() {
+        let service : ExampleService;
+        this.quote = await service.randomQuote();
+        // this.quote is:
+        // { "text": "All the world's a stage", "author": "William Shakespeare" }
+    }
+}
+```
 This is an example of a _Transparent Service_.
 
 # Wait, I can't bundle my backend's codebase into my frontend!
