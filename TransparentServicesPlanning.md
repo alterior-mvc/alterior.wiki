@@ -96,7 +96,7 @@ One exception to this is the entity system, for preparing rich backend models fo
 
 ## Putting it togheter
 
-Using decorator metadata and runtime type information (RTTI) emitted by Typescript when `emitDecoratorMetadata` is true along with the metadata emitted via the @Controller/@Service/@Task/@Mount infrastructure we can get most of the way toward generating compatible proxies without needing to traverse actual Typescript types. Non-concrete types which fall away do not require special handling. Any concrete type (ie class) which is exposed will be omitted, allowing a fault at runtime. Requiring exposed services to be "whole", meaning all associated controllers can be reached via property references completes the circle here.
+Using decorator metadata and runtime type information (RTTI) emitted by Typescript when `emitDecoratorMetadata` is true along with the metadata emitted via the @Controller/@Service/@Task/@Mount infrastructure we can get most of the way toward generating compatible proxies without needing to traverse actual Typescript types. Non-concrete types which fall away do not require special handling. Any concrete type (ie class) which is not exposed will be omitted, allowing a fault at runtime. Requiring exposed services to be "whole", meaning all associated controllers can be reached via property references completes the circle here.
 
 ```typescript
 @NgModule({
