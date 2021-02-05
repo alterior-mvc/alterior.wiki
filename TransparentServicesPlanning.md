@@ -75,3 +75,12 @@ The goal here is to use fundamental concepts for expressing the components of a 
 The problem with Alterior's design right now is that this is optional. You can also choose to specify `controllers` on a @Module and this will include them in the overall service. 
 
 As part of the Transparent Services effort, we will be deprecating this in favor of always specifying your service via @Service and @Mount. You will only be able to expose @Service to the frontend, all other concrete classes will either not be generated or in some way proxied into an interface.
+
+When all controllers are exposed via @Mount, they have natural type affinity to the final proxy that will be created for frontend usage. If we can guarantee this via typing, it greatly simplifies the effort of automating browser proxies.
+
+This concept can be applied to other use cases for Alterior. Imagine if a @Task from @/tasks could be transparently used from the frontend. If it were automatically exposed as a REST endpoint (when opted into via a decorator), the client could trigger specific long running actions without requiring an intermediary @Controller function, dramatically reducing boilerplate.
+
+So the design of @/tasks needs to flow from Transparent Services as well.
+
+
+Even command line tooling (coming soon to Alterior) can benefit from this as well-- If we can express commands as Typescript classes, we could call them programmatically from another package without needing any special effort on the part of the caller or the caller.
