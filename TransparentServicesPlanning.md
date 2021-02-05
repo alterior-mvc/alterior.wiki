@@ -84,3 +84,11 @@ So the design of @/tasks needs to flow from Transparent Services as well.
 
 
 Even command line tooling (coming soon to Alterior) can benefit from this as well-- If we can express commands as Typescript classes, we could call them programmatically from another package without needing any special effort on the part of the caller or the caller.
+
+# Serialization: The source of the leak
+
+There are specific constraints here around serialization, specifically how are objects passed between a true source and its proxy.
+
+However, a properly built Alterior web service already speaks interfaces as it's primary language. Almost every case where one would accept data from or send data to the client is specified with an interface.
+
+One exception to this is the entity system, for preparing rich backend models for Serialization when returning via a service. This design issue needs to be solved.
