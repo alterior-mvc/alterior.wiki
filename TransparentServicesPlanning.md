@@ -68,6 +68,10 @@ When referencing concrete types however, Typescript is unaware of the context yo
 
 We should never emit (into the `browser` target) a concrete type unless it is exposed. Any concrete type that is unexposed but referenced within the frontend app will then result in a runtime failure.
 
+Then, when we think about what elements to export at the top level, we realize we need only export the @Service classes which need to be exposed. When you boot your backend, you do it via main.ts, not index.ts after all.
+
+So an isomorphic backend should export only types that should be used by a _consumer_ of it, like @Service, any necessary @Controller classes that are mounted, and non-concrete types like interfaces which can be easily consumed via the generated .d.ts declarations.
+
 ## Unified exports as a design concept
 
 The goal here is to use fundamental concepts for expressing the components of a service. This is already being explored in @/web-server, where you _can_ define a web service in a single class using the @WebService decorator. When you do this, it automatically declares itself a @Module, as well as an @Controller. You can then "include" further controller classes using @Mount.
