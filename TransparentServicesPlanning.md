@@ -82,7 +82,6 @@ This concept can be applied to other use cases for Alterior. Imagine if a @Task 
 
 So the design of @/tasks needs to flow from Transparent Services as well.
 
-
 Even command line tooling (coming soon to Alterior) can benefit from this as well-- If we can express commands as Typescript classes, we could call them programmatically from another package without needing any special effort on the part of the caller or the caller.
 
 # Serialization: The source of the leak
@@ -92,3 +91,34 @@ There are specific constraints here around serialization, specifically how are o
 However, a properly built Alterior web service already speaks interfaces as it's primary language. Almost every case where one would accept data from or send data to the client is specified with an interface.
 
 One exception to this is the entity system, for preparing rich backend models for Serialization when returning via a service. This design issue needs to be solved.
+
+# Mechanics
+
+## Putting it togheter
+
+Using decorator metadata and runtime type information (RTTI) emitted by Typescript when `emitDecoratorMetadata` is true along with the metadata emitted via the @Controller/@Service/@Task/@Mount infrastructure we can get most of the way toward generating compatible proxies without needing to traverse actual Typescript types. Non-concrete types which fall away do not require special handling. Any concrete type (ie class) which is exposed will be omitted, allowing a fault at runtime. Requiring exposed services to be "whole", meaning all associated controllers can be reached via property references completes the circle here.
+
+```typescript
+@NgModule({
+    providers: [
+        AngularPlatform.bridge(
+            ExampleModule
+        )
+    ]
+})
+export class AppModule {}
+```
+
+Using `AngularPlatform.bridge()`, we can expose the (proxied) `@Service` classes as injectable objects. What we need then is the ability to specify where the hosting Alterior service is located.
+
+```typescript
+@NgModule({
+    providers: [
+        AngularPlatform.configure(ExampleModule, {
+            baseUrl: 'https://production.backend.example.com'
+        }),
+        AngularPlatform.bridge(
+            ExampleModule
+        )
+    ]
+})
