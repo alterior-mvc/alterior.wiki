@@ -59,10 +59,19 @@ An NPM package which contains an Alterior transparent service will use `exports`
 # Is it that simple? No
 
 ## Typescript
-When you use an NPM package within Typescript (assuming `moduleResolution: "node"`), Typescript is unaware of the context you are intending to use the package. As such, it has no way to express different module declarations depending on context. So you can only have a single set of type declarations that tell Typescript about the shape of your module. Some types may be backend-only, and be totally "unexposed" to the client. How do we handle this fact in a transparent-services system?
+
+First, when you reference interfaces and other compile-time types, those are going to be erased at compile time automatically. Imports consisting only of types automatically disappear. So these non-concrete types are not the issue.
+
+When referencing concrete types however, Typescript is unaware of the context you are intending to use the package. As such, it has no way to express different module declarations depending on context. So your package can only have a single set of type declarations that tell Typescript about the shape of your module. Some types may be backend-only, and be totally "unexposed" to the client. How do we handle this fact in a transparent-services system?
 
 ### Story
 
 We should never emit (into the `browser` target) a concrete type unless it is exposed. Any concrete type that is unexposed but referenced within the frontend app will then result in a runtime failure.
 
-## 
+## Unified exports as a design concept
+
+The goal here is to use fundamental concepts for expressing the components of a service. This is already being explored in @/web-server, where you _can_ define a web service in a single class using the @WebService decorator. When you do this, it automatically declares itself a @Module, as well as an @Controller. You can then "include" further controller classes using @Mount.
+
+The problem with Alterior's design right now is that this is optional. You can also choose to specify `controllers` on a @Module and this will include them in the overall service. 
+
+As part of the Transparent Services effort, we will be deprecating this in favor of always specifying your service via @Service and @Mount. You will only be able to expose @Service to the frontend, all other concrete classes will either not be generated or in some way proxied into an interface.
