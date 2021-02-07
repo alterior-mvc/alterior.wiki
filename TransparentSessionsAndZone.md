@@ -1,7 +1,10 @@
 # Transparent Services & Zone.js 
+Transparent Services must not have irrelevant implementation details exposed in the signatures of its methods. Therefore @/web-server's `RouteEvent` is deprecated and will be removed. We will resolve this using Zone.js, and introduce a new way to represent Sessions at the same time.
 
 ## Request
 ```typescript
+import { WebService, Get, WebResponse } from '@alterior/web-server';
+
 @WebService()
 export class MyService {
     @Get()
@@ -16,6 +19,8 @@ export class MyService {
 
 ## Response
 ```typescript
+import { WebService, Get, WebResponse } from '@alterior/web-server';
+
 @WebService()
 export class MyService {
     @Get()
@@ -28,7 +33,9 @@ export class MyService {
 ## Sessions
 
 ```typescript
-export class MySession extends Session {
+import { WebSession, WebService, Get } from '@alterior/web-server';
+
+export class MySession extends WebSession {
     count = 0;
 }
 
