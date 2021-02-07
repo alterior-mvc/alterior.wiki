@@ -96,9 +96,13 @@ However, a properly built Alterior web service already speaks interfaces as it's
 
 One exception to this is the entity system, for preparing rich backend models for Serialization when returning via a service. This design issue needs to be solved.
 
+# RouteEvent considered harmful 
+
+In @/web-server@3.beta we allow controller methods to specify a method parameter of type `RouteEvent` for the purposes of accessing the request/response of the incoming web request. In the Transparent Services era this is an antipattern and actively prevents us from generating service proxies for the frontend. Therefore, `RouteEvent` will be deprecated in an upcoming release in favor of accessing the current request/response statically with the aid of Zone.js. For more information see [TransparentServicesAndZone](TransparentServicesAndZone).
+
 # Mechanics
 
-## Putting it togheter
+## Putting it together
 
 Using decorator metadata and runtime type information (RTTI) emitted by Typescript when `emitDecoratorMetadata` is true along with the metadata emitted via the @Controller/@Service/@Task/@Mount infrastructure we can get most of the way toward generating compatible proxies without needing to traverse actual Typescript types. Non-concrete types which fall away do not require special handling. Any concrete type (ie class) which is not exposed will be omitted, allowing a fault at runtime. Requiring exposed services to be "whole", meaning all associated controllers can be reached via property references completes the circle here.
 
