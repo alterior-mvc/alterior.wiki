@@ -1,5 +1,5 @@
 # Transparent Services & Zone.js 
-Transparent Services must not have irrelevant implementation details exposed in the signatures of its methods. Therefore @/web-server's `RouteEvent` is deprecated and will be removed. We will resolve this using Zone.js, and introduce a new way to represent Sessions at the same time.
+[Transparent Services](TransparentServicesPlanning) must not have irrelevant implementation details exposed in the signatures of its methods. Therefore @/web-server's `RouteEvent` is deprecated and will be removed. We will resolve this using Zone.js, and introduce a new way to represent Sessions at the same time.
 
 ## Request
 ```typescript
